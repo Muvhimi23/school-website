@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #123B32;
+  --color-forest-deep: #0B2620;
+  --color-forest-light: #1B5246;
+  --color-ivory: #F7F5EF;
+  --color-ivory-warm: #EFECE3;
+  --color-gold: #C5A46D;
+  --color-gold-light: #DEC79A;
+  --color-charcoal: #252A27;
+  --color-charcoal-muted: #525B56;
+  --color-sage: #DCE5DC;
+  --color-sage-light: #EAF0EA;
+
+  --font-display: "DM Serif Display", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  /* Subtle editorial hairline focus ring */
+  :focus-visible {
+    outline: 2px solid #C5A46D;
+    outline-offset: 3px;
+  }
+}
+
+/* Editorial utilities */
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(18, 59, 50, 0.22) 0%, rgba(197, 164, 109, 0.45) 50%, rgba(18, 59, 50, 0.08) 100%);
+}
+
+.editorial-rule-light {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(247, 245, 239, 0.25) 0%, rgba(197, 164, 109, 0.55) 50%, rgba(247, 245, 239, 0.1) 100%);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Smooth image hover zoom */
+.img-zoom {
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .img-zoom {
+  transform: scale(1.045);
+}
